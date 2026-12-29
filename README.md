@@ -58,3 +58,9 @@ Dashboard → New investigation → Use sample incident → Extract → show pro
 OCR needs `pytesseract` + `pdf2image` + system Tesseract/Poppler. Model output quality depends on the Groq model (default `llama-3.3-70b-versatile`; check availability/rate limits). Not validated for GxP use; outputs are drafts for qualified review.
  
 
+
+## Deploy the frontend on Vercel
+
+Import this repository in Vercel with the repository root as the project Root Directory. The root `vercel.json` builds `frontend/` and serves its Vite output, including client-side routes.
+
+The FastAPI backend must also be deployed to a public HTTPS host with a persistent PostgreSQL database. In Vercel Project Settings, add `VITE_API_URL` with the backend API base URL ending in `/api/v1` (for example, `https://your-api.example.com/api/v1`) and redeploy. Keep `GROQ_API_KEY` and `DATABASE_URL` on the backend host only; never add them as `VITE_` frontend variables.
