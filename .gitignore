@@ -1,0 +1,20 @@
+backend/.env
+node_modules/
+dist/
+__pycache__/
+*.db
+
+# Local environments and generated artifacts
+.venv/
+.pytest_cache/
+frontend/test-results/
+samples/
+*.mp4
+*.mov
+*.avi
+
+# Local environment files
+**/.env
+**/.env.*
+!**/.env.example
+
