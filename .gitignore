@@ -3,8 +3,6 @@ node_modules/
 dist/
 __pycache__/
 *.db
-
-# Local environments and generated artifacts
 .venv/
 .pytest_cache/
 frontend/test-results/
@@ -13,8 +11,9 @@ samples/
 *.mov
 *.avi
 
-# Local environment files
+# Local and generated environment files
 **/.env
 **/.env.*
+.env*
 !**/.env.example
-
+.vercel/

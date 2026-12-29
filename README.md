@@ -59,8 +59,10 @@ OCR needs `pytesseract` + `pdf2image` + system Tesseract/Poppler. Model output q
  
 
 
-## Deploy the frontend on Vercel
+## Deploy the full app on Vercel
 
-Import this repository in Vercel with the repository root as the project Root Directory. The root `vercel.json` builds `frontend/` and serves its Vite output, including client-side routes.
+Import this repository with its root as the Vercel project Root Directory. The root `vercel.json` deploys `frontend/` and `backend/` as Vercel Services, routing `/api/*` to FastAPI and other paths to the Vite frontend.
 
-The FastAPI backend must also be deployed to a public HTTPS host with a persistent PostgreSQL database. In Vercel Project Settings, add `VITE_API_URL` with the backend API base URL ending in `/api/v1` (for example, `https://your-api.example.com/api/v1`) and redeploy. Keep `GROQ_API_KEY` and `DATABASE_URL` on the backend host only; never add them as `VITE_` frontend variables.
+Add `DATABASE_URL` (a persistent hosted PostgreSQL connection string) and `GROQ_API_KEY` to the Vercel project environment variables for Production, Preview, and Development. Do not put either secret in a `VITE_` variable. The frontend calls `/api/v1` on the same Vercel domain.
+
+This app has no login or access control. Use it only with demo data until authentication and authorization are added; do not enter real quality, patient, or confidential investigation records into a public deployment.

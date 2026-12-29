@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+const BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '/api/v1');
 
 async function req(path, opts = {}) {
   let res;
@@ -34,3 +34,4 @@ export const api = {
   capas: () => req('/capas'),
   agent: (body) => req('/agent/run', send('POST', body)),
 };
+
